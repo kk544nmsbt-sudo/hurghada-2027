@@ -2,6 +2,9 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Group holiday to JAZ Aquamarine, Hurghada, Egypt. Thursday 11 to Sunday 21 November 2027, 10 nights, all inclusive.">
   <title>Hurghada 2027</title>
@@ -754,6 +757,25 @@
         note.textContent = 'Couldn’t load live rates, so this uses rates from 14 November 2026. Shops and airport tills often give a worse rate.';
       });
     })();
+  </script>
+  <script>
+  (function () {
+    var SITE_VERSION = '2026-11-22-1';
+    var KEY = 'hurghada-reload-v';
+    function check() {
+      fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.version || d.version === SITE_VERSION) return;
+          try { if (sessionStorage.getItem(KEY) === d.version) return; sessionStorage.setItem(KEY, d.version); } catch (e) {}
+          location.replace(location.pathname + '?v=' + encodeURIComponent(d.version));
+        })
+        .catch(function () {});
+    }
+    check();
+    window.addEventListener('pageshow', function (e) { if (e.persisted) check(); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
+  })();
   </script>
 </body>
 </html>
