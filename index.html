@@ -356,6 +356,12 @@
     .links li:first-child { border-top: 0; padding-top: 0.1rem; }
     .links li:last-child { padding-bottom: 0.1rem; }
 
+    .share-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 12px 0 6px; }
+    .share-row button, .share-row a.btn { font: inherit; font-size: 0.95rem; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--sea); background: var(--sea); color: #fff; text-decoration: none; cursor: pointer; }
+    .share-row a.btn { background: var(--card); color: var(--sea); }
+    .share-url { font-size: 0.85rem; color: var(--muted); word-break: break-all; margin: 4px 0 0; }
+    .share-url a { color: var(--sea); }
+    #share-msg { font-size: 0.85rem; color: var(--booked); min-height: 1.2em; margin: 2px 0 0; }
     footer {
       text-align: center;
       color: var(--muted);
@@ -694,7 +700,10 @@
     </section>
 
     <footer>
-      <p>Last updated 20 November 2026</p>
+      <p>Last updated 22 November 2026</p>
+      <div class="share-row"><button type="button" id="share-btn">Share this page</button><a class="btn" href="https://kk544nmsbt-sudo.github.io/hurghada-2027/" target="_blank" rel="noopener">Open in browser</a></div>
+      <p class="share-url"><a href="https://kk544nmsbt-sudo.github.io/hurghada-2027/" target="_blank" rel="noopener">https://kk544nmsbt-sudo.github.io/hurghada-2027/</a></p>
+      <p id="share-msg" aria-live="polite"></p>
       <div class="share"><img src="qr.png" alt="QR code for this page" width="90" height="105" loading="lazy"><p>Scan to share this page</p></div>
       <p class="visits"><img src="https://hits.sh/kk544nmsbt-sudo.github.io/hurghada-2027.svg?label=Visits&amp;color=0f6b57&amp;labelColor=555555" alt="Visit count" height="24" loading="lazy" referrerpolicy="no-referrer"></p>
     </footer>
@@ -760,7 +769,7 @@
   </script>
   <script>
   (function () {
-    var SITE_VERSION = '2026-11-22-1';
+    var SITE_VERSION = '2026-11-22-2';
     var KEY = 'hurghada-reload-v';
     function check() {
       fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -775,6 +784,29 @@
     check();
     window.addEventListener('pageshow', function (e) { if (e.persisted) check(); });
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
+  })();
+  </script>
+  <script>
+  (function () {
+    var URL_ = 'https://kk544nmsbt-sudo.github.io/hurghada-2027/';
+    var btn = document.getElementById('share-btn'), msg = document.getElementById('share-msg');
+    function copied(t) { msg.textContent = t; setTimeout(function () { msg.textContent = ''; }, 2500); }
+    function copy() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(URL_).then(function () { copied('Link copied'); }, fallback);
+      } else { fallback(); }
+    }
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = URL_; t.setAttribute('readonly', ''); t.style.position = 'absolute'; t.style.left = '-9999px';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); copied('Link copied'); } catch (e) { copied(URL_); }
+      document.body.removeChild(t);
+    }
+    btn.addEventListener('click', function () {
+      if (navigator.share) {
+        navigator.share({ title: document.title, url: URL_ }).catch(function (e) { if (e && e.name !== 'AbortError') copy(); });
+      } else { copy(); }
+    });
   })();
   </script>
 </body>
